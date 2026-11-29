@@ -2,12 +2,14 @@
 
 > **Starting with perishable food rescue as our urgent entry wedge, scaling into the unified resource utilization infrastructure for every industry.**
 
-Built for **GDG on Campus COMSATS Lahore: Problem to Product 2026** under **Theme 05: Sustainability & Resilience**.
+* **Live Application:** https://zara-amir.github.io/SurplusSync/
+* **Track:** Theme 05: Sustainability & Resilience
+* **Event:** GDG on Campus COMSATS Lahore: Problem to Product 2026
 
 ***
 
 ## 1. The Crisis: Hunger Amidst Massive Surplus
-Modern supply chains suffer from a fatal coordination failure: valuable resources are discarded or left idle in one location while communities and smaller businesses desperately need them a few kilometers away.
+Modern supply chains suffer from a critical coordination failure: valuable resources are discarded or left idle in one location while communities and smaller businesses urgently need them just a few kilometers away.
 
 * **Global Hunger:** Approximately **645 million people** face chronic hunger and **2.1 billion people** experience moderate or severe food insecurity worldwide (FAO SOFI 2026).
 * **Global Food Waste:** Roughly **1.05 billion tonnes of food** are wasted annually (more than **1 billion meals discarded every day**), costing the global economy **$1 trillion USD** per year and driving nearly **20% of human caused methane emissions** (UNEP).
@@ -34,22 +36,21 @@ Every listed asset on SurplusSync is routed to its highest value next destinatio
 
 ***
 
-## 4. Core MVP Workflow (End to End)
-1. **Provider Listing & AI Triage:** A bakery or business logs surplus items with quantity, expiry urgency, location, and pathway (Donation or Discounted Sale). Built in smart triage (with optional Google Gemini AI enhancement) classifies urgency, estimates meals or value recovered, and recommends the optimal receiver match.
-2. **Smart Matching & Discovery:** Receivers filter by urgency, category, pathway, and distance, seeing highest priority perishable items first.
-3. **One Click Claim & Handover Verification:** A verified NGO or buyer claims the batch, reserves pickup, and completes handover with a confirmation code.
-4. **Live Impact Ledger:** Automatically updates kilograms rescued, meals served, PKR value recovered, and CO2 emissions prevented.
+## 4. Key Implemented Features
+* **Zero Friction 1 Click Role Switcher:** Switch seamlessly between **Discover & Claim (Receiver)**, **List Surplus + AI Triage (Provider)**, and **OS Vision & Ledger** with no login wall.
+* **End to End Claim & 4 Digit Handover PIN Verification:** Receivers reserve urgent batches, receive a unique 4 digit pickup PIN, and verify physical handover to update live sustainability metrics and copy ESG handover receipts.
+* **Dual Mode AI Surplus Triage Advisor:** Built in instant triage calculates meals saved, CO2e prevented, and receiver recommendations out of the box, with optional **Google Gemini 2.5 Flash** generative analysis via browser `sessionStorage` (zero private API keys stored in source control).
+* **1 Click Test Scenario Presets:** Instant presets for Bakery Food Rescue, Textile Mill Rolls, and Office Laptops so judges can test provider listing and AI triage in seconds.
+* **Interactive B2B Commercial Simulator:** Demonstrates how a 5% commercial resale fee and enterprise SaaS dashboards fund free food donations for charities.
 
 ***
 
-## 5. Planned Tech Stack & Google Ecosystem Alignment
-* **Frontend & Interactive Prototype:** HTML5, Tailwind CSS, Vanilla JavaScript (zero dependency single page web app for instant loading and reliability)
-* **AI Intelligence Layer:** Google AI Studio / Gemini API (client side session key support with deterministic fallback engine so zero private API keys are ever stored in source control)
-* **Hosting:** Vercel / GitHub Pages
+## 5. Tech Stack & Folder Structure
+* **Frontend & State Persistence:** HTML5, Tailwind CSS, Vanilla JavaScript, Browser `localStorage`
+* **AI Intelligence:** Built in deterministic triage engine + optional Google AI Studio (Gemini 2.5 Flash) client side integration
+* **Hosting:** GitHub Pages
 
-***
-
-## 6. Build Roadmap (48 Hour Sprint)
-* [x] **Milestone 1 (29 Nov):** Problem validation, multi stage OS architecture, and repository setup
-* [ ] **Milestone 2 (30 Nov Afternoon):** Interactive Provider Listing Portal, Live Surplus Feed, and End to End Claim Workflow
-* [ ] **Milestone 3 (30 Nov Evening):** Gemini AI Triage Advisor, Multi Category OS Preview, Impact Dashboard, and Live Cloud Deployment
+```text
+SurplusSync/
+├── index.html      # Complete SurplusSync web application (Food Wedge + Multi Category OS + AI Triage)
+└── README.md       # Problem validation, architecture, and judge walkthrough guide
