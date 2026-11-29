@@ -65,13 +65,10 @@
             </defs>
             <rect width="48" height="48" rx="13" fill="url(#ssBg)"/>
             <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="12.25" stroke="#6EE7B7" stroke-opacity="0.3" stroke-width="1.5"/>
-            <!-- Top Supply Arc & Arrow -->
             <path d="M11.5 24A12.5 12.5 0 0 1 34.24 16.83" stroke="url(#ssArcTop)" stroke-width="3.4" stroke-linecap="round"/>
             <path d="M30.5 16.6L34.5 17.1L34.8 13.1" stroke="#A7F3D0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Bottom Demand Sync Arc & Arrow -->
             <path d="M36.5 24A12.5 12.5 0 0 1 13.76 31.17" stroke="url(#ssArcBot)" stroke-width="3.4" stroke-linecap="round"/>
             <path d="M17.5 31.4L13.5 30.9L13.2 34.9" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Central Leaf & Value Core -->
             <path d="M24 17.5C27.4 19.4 29.2 21.8 29.2 24C29.2 26.2 27.4 28.6 24 30.5C20.6 28.6 18.8 26.2 18.8 24C18.8 21.8 20.6 19.4 24 17.5Z" fill="#10B981" fill-opacity="0.22" stroke="#6EE7B7" stroke-width="1.4"/>
             <circle cx="24" cy="24" r="2.7" fill="#FBBF24"/>
           </svg>
@@ -149,7 +146,7 @@
         </div>
         <div class="p-4 rounded-xl bg-white/5 border border-emerald-800/80 space-y-1.5">
           <p class="font-display font-bold text-amber-300 uppercase tracking-wider text-xs">60 Second Judge Test Flow</p>
-          <p class="text-emerald-100 leading-relaxed">1) Claim any urgent Lahore listing and verify its 4 digit handover PIN. 2) Switch to <strong>List Surplus + AI Triage</strong> to post a new item. 3) Inspect live impact counters and revenue economics in <strong>OS Vision</strong>.</p>
+          <p class="text-emerald-100 leading-relaxed">1) Claim any urgent Lahore listing and verify its 4 digit handover PIN. 2) Switch to <strong>List Surplus + AI Triage</strong> and click a 1 click scenario preset. 3) Inspect live impact counters and economics in <strong>OS Vision</strong>.</p>
         </div>
       </div>
     </div>
@@ -194,14 +191,12 @@
 
     <!-- VIEW 1: DISCOVER & CLAIM MARKETPLACE -->
     <div id="view-discover" class="space-y-6">
-      <!-- Wedge & Filter Controls -->
       <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
             <h1 class="font-display font-bold text-xl sm:text-2xl text-pine">Live Surplus Redistribution Feed (Lahore Pilot Network)</h1>
             <p class="text-sm text-moss">Sorted by perishable urgency first. Claim available batches and verify handover using the 4 digit pickup PIN.</p>
           </div>
-          <!-- Wedge vs Full OS Mode Toggle -->
           <div class="inline-flex rounded-xl p-1 bg-alabaster border border-sage self-start">
             <button id="modeAllBtn" onclick="setWedgeMode('all')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest text-white transition">
               Full Resource OS (All)
@@ -242,17 +237,32 @@
         </div>
       </div>
 
-      <!-- Surplus Grid -->
       <div id="listingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </div>
 
     <!-- VIEW 2: PROVIDER QUICK LIST + AI SURPLUS TRIAGE -->
     <div id="view-provider" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div class="lg:col-span-7 card-surface rounded-2xl p-5 sm:p-6 space-y-5">
-        <div>
-          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-mintSoft text-forest border border-emerald-200">30 Second Provider Portal</span>
-          <h2 class="mt-2 font-display font-bold text-xl sm:text-2xl text-pine">List Surplus Resources for Next Best Use</h2>
-          <p class="text-sm text-moss">Log excess food, fabric rolls, office hardware, or building supplies. Our AI Triage Advisor automatically classifies urgency, safety handling, and ideal receivers.</p>
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+          <div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-mintSoft text-forest border border-emerald-200">30 Second Provider Portal</span>
+            <h2 class="mt-2 font-display font-bold text-xl sm:text-2xl text-pine">List Surplus Resources for Next Best Use</h2>
+            <p class="text-sm text-moss">Log excess food, fabric rolls, office hardware, or building supplies, or click a judge preset below to test instantly.</p>
+          </div>
+        </div>
+
+        <!-- 1 Click Judge Scenario Presets -->
+        <div class="p-3.5 rounded-xl bg-alabaster border border-sage flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-pine mr-1">1 Click Test Presets:</span>
+          <button type="button" onclick="fillScenario('bakery')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-sage text-forest hover:bg-mintSoft transition">
+            + Urgent Bakery Food
+          </button>
+          <button type="button" onclick="fillScenario('textile')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-sage text-pine hover:bg-mintSoft transition">
+            + Textile Mill Fabric
+          </button>
+          <button type="button" onclick="fillScenario('electronics')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-sage text-pine hover:bg-mintSoft transition">
+            + Office Laptops
+          </button>
         </div>
 
         <form id="surplusForm" onsubmit="handleCreateListing(event)" class="space-y-4">
@@ -355,7 +365,6 @@
 
     <!-- VIEW 3: OS VISION, ECONOMICS & TRANSFER LEDGER -->
     <div id="view-vision" class="hidden space-y-6">
-      <!-- 4 Stage Evolution Roadmap -->
       <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
         <div>
           <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-mintSoft text-forest border border-emerald-200">Long Term Architecture</span>
@@ -393,7 +402,6 @@
         </div>
       </div>
 
-      <!-- Sustainable Business Model & Differentiation -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-6 card-surface rounded-2xl p-5 sm:p-6 space-y-4">
           <h3 class="font-display font-bold text-lg text-pine">Self Sustaining Commercial Model Simulator</h3>
@@ -446,7 +454,6 @@
         </div>
       </div>
 
-      <!-- Verified Transfer Audit Ledger -->
       <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex items-center justify-between">
           <div>
@@ -484,7 +491,7 @@
     </div>
   </div>
 
-  <!-- Optional Google Gemini API Key Modal (Zero Keys Stored in GitHub) -->
+  <!-- Optional Google Gemini API Key Modal -->
   <div id="aiKeyModal" class="hidden fixed inset-0 z-50 bg-pine/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white border border-sage rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
       <div class="flex items-center justify-between">
@@ -692,6 +699,47 @@
       if (viewName === 'vision') renderLedger();
     }
 
+    function fillScenario(type) {
+      if (type === 'bakery') {
+        document.getElementById('pOrg').value = 'Bundu Khan Sweets & Bakers';
+        document.getElementById('pLocation').value = 'Main Boulevard, Johar Town, Lahore';
+        document.getElementById('pCategory').value = 'Food Surplus';
+        document.getElementById('pPathway').value = 'Donation';
+        document.getElementById('pTitle').value = '35 Boxes Fresh Chicken Patties, Sandwiches & Bread';
+        document.getElementById('pWeight').value = 30;
+        document.getElementById('pWindow').value = 'Critical: Within 2 Hours';
+        document.getElementById('pPrice').value = 0;
+      } else if (type === 'textile') {
+        document.getElementById('pOrg').value = 'Crescent Apparel & Weaving';
+        document.getElementById('pLocation').value = 'Quaid e Azam Industrial Estate, Kot Lakhpat';
+        document.getElementById('pCategory').value = 'Industrial & Textile';
+        document.getElementById('pPathway').value = 'Commercial Resale';
+        document.getElementById('pTitle').value = 'Dyed Fleece & Jersey Knit Rolls (Export Overrun)';
+        document.getElementById('pWeight').value = 220;
+        document.getElementById('pWindow').value = '48 Hours Pickup Window';
+        document.getElementById('pPrice').value = 36000;
+      } else if (type === 'electronics') {
+        document.getElementById('pOrg').value = 'Systems Software House Lahore';
+        document.getElementById('pLocation').value = 'Wapda Town, Lahore';
+        document.getElementById('pCategory').value = 'Electronics & Equipment';
+        document.getElementById('pPathway').value = 'Reuse & Redeployment';
+        document.getElementById('pTitle').value = '12 Refurbished Core i5 Laptops & 24 Inch Monitors';
+        document.getElementById('pWeight').value = 65;
+        document.getElementById('pWindow').value = 'Flexible This Week';
+        document.getElementById('pPrice').value = 85000;
+      }
+      runLivePreviewTriage();
+      showToast('Scenario loaded! Click Publish to add it to the live network.');
+    }
+
+    function copyReceipt(id) {
+      const item = listings.find(x => x.id === id);
+      if (!item) return;
+      const receipt = `SURPLUSSYNC VERIFIED IMPACT RECEIPT | Batch: ${item.title} | From: ${item.org} | To: ${item.receiver} | Pathway: ${item.pathway} | Weight Diverted: ${item.weight} kg | Status: Verified Rescued`;
+      navigator.clipboard?.writeText(receipt);
+      showToast('Verified ESG Handover Receipt copied to clipboard!');
+    }
+
     function setWedgeMode(mode) {
       wedgeMode = mode;
       const allBtn = document.getElementById('modeAllBtn');
@@ -773,8 +821,13 @@
           `;
         } else {
           actionHtml = `
-            <div class="p-2.5 rounded-xl bg-mintSoft border border-emerald-200 text-center text-xs font-semibold text-forest">
-              ✓ Verified Rescued by ${item.receiver}
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xl bg-mintSoft border border-emerald-200 text-center text-xs font-semibold text-forest">
+                ✓ Verified Rescued by ${item.receiver}
+              </div>
+              <button onclick="copyReceipt('${item.id}')" class="w-full py-1.5 px-3 rounded-lg border border-sage text-moss hover:text-pine hover:bg-alabaster text-xs font-medium transition">
+                Copy ESG Handover Receipt
+              </button>
             </div>
           `;
         }
@@ -1123,7 +1176,6 @@
       showToast('Demo ecosystem reset to initial Lahore pilot state.');
     }
 
-    // Initialize App
     updateStatsUI();
     renderListings();
     renderLedger();
