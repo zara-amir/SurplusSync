@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SurplusSync | The Operating System for Resource Utilization</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%23064E3B'/%3E%3Cpath d='M11.5 24A12.5 12.5 0 0 1 34.24 16.83' fill='none' stroke='%236EE7B7' stroke-width='3.8' stroke-linecap='round'/%3E%3Cpath d='M36.5 24A12.5 12.5 0 0 1 13.76 31.17' fill='none' stroke='%23FFFFFF' stroke-width='3.8' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='24' r='3.4' fill='%23FBBF24'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,22 +46,46 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-sage">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-forest flex items-center justify-center text-white shadow-sm">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
-          </div>
+        <a href="#" onclick="switchView('discover'); return false;" class="flex items-center gap-3.5 group">
+          <!-- Custom SurplusSync Circular Supply & Demand Emblem -->
+          <svg class="w-11 h-11 shrink-0 rounded-xl shadow-md transition-transform duration-300 group-hover:scale-105" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SurplusSync Logo">
+            <defs>
+              <linearGradient id="ssBg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#065F46"/>
+                <stop offset="100%" stop-color="#022C22"/>
+              </linearGradient>
+              <linearGradient id="ssArcTop" x1="11" y1="24" x2="35" y2="16" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#34D399"/>
+                <stop offset="100%" stop-color="#A7F3D0"/>
+              </linearGradient>
+              <linearGradient id="ssArcBot" x1="37" y1="24" x2="13" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#D1FAE5"/>
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="13" fill="url(#ssBg)"/>
+            <rect x="0.75" y="0.75" width="46.5" height="46.5" rx="12.25" stroke="#6EE7B7" stroke-opacity="0.3" stroke-width="1.5"/>
+            <!-- Top Supply Arc & Arrow -->
+            <path d="M11.5 24A12.5 12.5 0 0 1 34.24 16.83" stroke="url(#ssArcTop)" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M30.5 16.6L34.5 17.1L34.8 13.1" stroke="#A7F3D0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Bottom Demand Sync Arc & Arrow -->
+            <path d="M36.5 24A12.5 12.5 0 0 1 13.76 31.17" stroke="url(#ssArcBot)" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M17.5 31.4L13.5 30.9L13.2 34.9" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Central Leaf & Value Core -->
+            <path d="M24 17.5C27.4 19.4 29.2 21.8 29.2 24C29.2 26.2 27.4 28.6 24 30.5C20.6 28.6 18.8 26.2 18.8 24C18.8 21.8 20.6 19.4 24 17.5Z" fill="#10B981" fill-opacity="0.22" stroke="#6EE7B7" stroke-width="1.4"/>
+            <circle cx="24" cy="24" r="2.7" fill="#FBBF24"/>
+          </svg>
+
           <div>
             <div class="flex items-center gap-2">
-              <span class="font-display font-extrabold text-xl tracking-tight text-pine">SurplusSync</span>
-              <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-mintSoft text-forest border border-emerald-200">
-                Resource Utilization OS
+              <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-pine">Surplus<span class="text-emeraldDeep">Sync</span></span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wider uppercase bg-mintSoft text-forest border border-emerald-200">
+                Resource OS
               </span>
             </div>
             <p class="text-xs text-moss">Food Rescue Wedge First • Multi Industry Surplus Infrastructure</p>
           </div>
-        </div>
+        </a>
 
         <button onclick="toggleModal('aiKeyModal')" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-mintSoft text-forest border border-emerald-200">
           <span id="mobileAiDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -316,9 +341,7 @@
             Evaluates perishability, calculates meals or B2B recovery value, checks safety rules, and matches your batch with verified Lahore receivers.
           </p>
 
-          <div id="aiTriageOutput" class="space-y-3 text-sm">
-            <!-- Populated dynamically by JS -->
-          </div>
+          <div id="aiTriageOutput" class="space-y-3 text-sm"></div>
         </div>
 
         <div class="card-surface rounded-2xl p-5 space-y-2">
@@ -908,7 +931,6 @@
     function buildDeterministicTriage() {
       const cat = document.getElementById('pCategory').value;
       const weight = Number(document.getElementById('pWeight').value) || 25;
-      const pathway = document.getElementById('pPathway').value;
       const windowVal = document.getElementById('pWindow').value;
       const meals = cat === 'Food Surplus' ? Math.round(weight * 2.5) : 0;
       const co2 = Math.round(weight * 1.9);
