@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SurplusSync | The Operating System for Resource Utilization</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            alabaster: '#FAF9F6',
+            sage: '#DCE7DF',
+            forest: '#064E3B',
+            emeraldDeep: '#047857',
+            mintSoft: '#ECFDF5',
+            pine: '#14261C',
+            moss: '#475B50',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #FAF9F6; color: #14261C; }
+    .card-surface { background: #FFFFFF; border: 1px solid #DCE7DF; transition: all 0.2s ease; }
+    .card-surface:hover { border-color: #9BB8A5; box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.07); }
+    .tab-active { background-color: #064E3B; color: #FFFFFF; box-shadow: 0 4px 12px rgba(6, 78, 59, 0.2); }
+    .tab-inactive { background-color: #FFFFFF; color: #475B50; border: 1px solid #DCE7DF; }
+    .tab-inactive:hover { background-color: #ECFDF5; color: #064E3B; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Top Navigation & Role Switcher -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-sage">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-forest flex items-center justify-center text-white shadow-sm">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-xl tracking-tight text-pine">SurplusSync</span>
+              <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-mintSoft text-forest border border-emerald-200">
+                Resource Utilization OS
+              </span>
+            </div>
+            <p class="text-xs text-moss">Food Rescue Wedge First • Multi Industry Surplus Infrastructure</p>
+          </div>
+        </div>
+
+        <button onclick="toggleModal('aiKeyModal')" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-mintSoft text-forest border border-emerald-200">
+          <span id="mobileAiDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          AI Engine
+        </button>
+      </div>
+
+      <!-- 1 Click Role Switcher -->
+      <nav class="flex flex-wrap items-center gap-2">
+        <button id="nav-discover" onclick="switchView('discover')" class="tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>1. Discover &amp; Claim</span>
+          <span id="availableBadge" class="px-1.5 py-0.2 rounded-full text-xs bg-white/20 text-white font-mono">0</span>
+        </button>
+        <button id="nav-provider" onclick="switchView('provider')" class="tab-inactive px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          2. List Surplus + AI Triage
+        </button>
+        <button id="nav-vision" onclick="switchView('vision')" class="tab-inactive px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+          3. OS Vision &amp; Ledger
+        </button>
+        <button onclick="toggleModal('aiKeyModal')" class="hidden lg:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-mintSoft text-forest border border-emerald-200 hover:bg-emerald-100 transition">
+          <span id="desktopAiDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="aiModeLabel">Smart Triage Active</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Judge Walkthrough & Crisis Context Banner -->
+  <section class="bg-forest text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="space-y-1 max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-emerald-200">
+          <span class="px-2 py-0.5 rounded bg-white/10">GDG COMSATS Lahore • Theme 05: Sustainability &amp; Resilience</span>
+          <span>•</span>
+          <span>645M Globally Hungry vs. 1.05B Tonnes Food Wasted Annually</span>
+        </div>
+        <p class="text-sm sm:text-base text-emerald-50 leading-relaxed">
+          <strong class="text-white">Our Wedge Strategy:</strong> Solve urgent perishable food rescue in hours first, then run every excess textile, furniture, construction, and electronics resource on the exact same operating system.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button onclick="toggleCrisisDrawer()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-forest hover:bg-emerald-50 transition shadow-sm">
+          Why This Matters (2026 Data)
+        </button>
+        <button onclick="resetDemoData()" class="px-3 py-2 rounded-xl text-xs font-medium bg-white/10 text-emerald-100 hover:bg-white/20 transition">
+          Reset Demo
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Crisis & Judge Guide Drawer -->
+    <div id="crisisDrawer" class="hidden border-t border-emerald-800 bg-emerald-950/90">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <div class="p-4 rounded-xl bg-white/5 border border-emerald-800/80 space-y-1.5">
+          <p class="font-display font-bold text-emerald-300 uppercase tracking-wider text-xs">Global &amp; Pakistan Food Paradox</p>
+          <p class="text-emerald-100 leading-relaxed">645 million people face chronic hunger while 1 billion meals are discarded daily. Pakistan ranks 106th on the 2026 Global Hunger Index yet loses 26% of its annual food output (~20 million tonnes).</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/5 border border-emerald-800/80 space-y-1.5">
+          <p class="font-display font-bold text-emerald-300 uppercase tracking-wider text-xs">Beyond Food: Multi Category OS</p>
+          <p class="text-emerald-100 leading-relaxed">Factories pay to discard leftover fabric rolls while small stitchers buy new cloth; offices store idle monitors while schools lack labs. SurplusSync routes every asset to its highest value next destination.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-white/5 border border-emerald-800/80 space-y-1.5">
+          <p class="font-display font-bold text-amber-300 uppercase tracking-wider text-xs">60 Second Judge Test Flow</p>
+          <p class="text-emerald-100 leading-relaxed">1) Claim any urgent Lahore listing and verify its 4 digit handover PIN. 2) Switch to <strong>List Surplus + AI Triage</strong> to post a new item. 3) Inspect live impact counters and revenue economics in <strong>OS Vision</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Impact Command Strip -->
+  <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="card-surface rounded-2xl p-4">
+        <p class="text-xs font-medium text-moss">Meals Rescued (Food Wedge)</p>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="statMeals" class="font-display font-extrabold text-2xl sm:text-3xl text-forest">1,420</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-mintSoft text-forest">Urgent Priority</span>
+        </div>
+      </div>
+      <div class="card-surface rounded-2xl p-4">
+        <p class="text-xs font-medium text-moss">Resources Diverted from Waste</p>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="statKg" class="font-display font-extrabold text-2xl sm:text-3xl text-pine">1,130 kg</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-mintSoft text-forest">6 Categories</span>
+        </div>
+      </div>
+      <div class="card-surface rounded-2xl p-4">
+        <p class="text-xs font-medium text-moss">Economic &amp; Donation Value</p>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="statPkr" class="font-display font-extrabold text-2xl sm:text-3xl text-pine">PKR 248.5k</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-mintSoft text-forest">4 Pathways</span>
+        </div>
+      </div>
+      <div class="card-surface rounded-2xl p-4">
+        <p class="text-xs font-medium text-moss">CO2e Emissions Prevented</p>
+        <div class="mt-1 flex items-baseline justify-between">
+          <span id="statCo2" class="font-display font-extrabold text-2xl sm:text-3xl text-forest">2,145 kg</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-mintSoft text-forest">Verified Impact</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- VIEW 1: DISCOVER & CLAIM MARKETPLACE -->
+    <div id="view-discover" class="space-y-6">
+      <!-- Wedge & Filter Controls -->
+      <div class="card-surface rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-pine">Live Surplus Redistribution Feed (Lahore Pilot Network)</h1>
+            <p class="text-sm text-moss">Sorted by perishable urgency first. Claim available batches and verify handover using the 4 digit pickup PIN.</p>
+          </div>
+          <!-- Wedge vs Full OS Mode Toggle -->
+          <div class="inline-flex rounded-xl p-1 bg-alabaster border border-sage self-start">
+            <button id="modeAllBtn" onclick="setWedgeMode('all')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest text-white transition">
+              Full Resource OS (All)
+            </button>
+            <button id="modeFoodBtn" onclick="setWedgeMode('food')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-moss hover:text-pine transition">
+              Food Rescue Wedge Only
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <input id="searchInput" oninput="renderListings()" type="text" placeholder="Search bakery, denim, tiles, Gulberg..." class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest" />
+
+          <select id="categoryFilter" onchange="renderListings()" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest">
+            <option value="all">All 6 Resource Categories</option>
+            <option value="Food Surplus">A. Food Surplus (MVP Wedge)</option>
+            <option value="Industrial & Textile">B. Industrial &amp; Textile Surplus</option>
+            <option value="Furniture & Office">C. Furniture &amp; Office Resources</option>
+            <option value="Construction Materials">D. Construction Materials</option>
+            <option value="Electronics & Equipment">E. Electronics &amp; Equipment</option>
+            <option value="Warehouse Packaging">F. Warehouse &amp; Packaging</option>
+          </select>
+
+          <select id="pathwayFilter" onchange="renderListings()" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest">
+            <option value="all">All 4 Recovery Pathways</option>
+            <option value="Donation">Donation (Verified NGOs / Welfare)</option>
+            <option value="Commercial Resale">Commercial Resale (B2B Discount)</option>
+            <option value="Reuse & Redeployment">Reuse &amp; Redeployment</option>
+            <option value="Recycling & Recovery">Recycling &amp; Recovery</option>
+          </select>
+
+          <select id="statusFilter" onchange="renderListings()" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest">
+            <option value="all">All Statuses (Available &amp; Reserved)</option>
+            <option value="available">Available to Claim</option>
+            <option value="reserved">Reserved (Awaiting PIN Handover)</option>
+            <option value="completed">Verified Rescued</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Surplus Grid -->
+      <div id="listingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+
+    <!-- VIEW 2: PROVIDER QUICK LIST + AI SURPLUS TRIAGE -->
+    <div id="view-provider" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 card-surface rounded-2xl p-5 sm:p-6 space-y-5">
+        <div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-mintSoft text-forest border border-emerald-200">30 Second Provider Portal</span>
+          <h2 class="mt-2 font-display font-bold text-xl sm:text-2xl text-pine">List Surplus Resources for Next Best Use</h2>
+          <p class="text-sm text-moss">Log excess food, fabric rolls, office hardware, or building supplies. Our AI Triage Advisor automatically classifies urgency, safety handling, and ideal receivers.</p>
+        </div>
+
+        <form id="surplusForm" onsubmit="handleCreateListing(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-pine mb-1">Provider Organization Name</label>
+              <input id="pOrg" oninput="runLivePreviewTriage()" required type="text" placeholder="e.g., Bundu Khan Bakery / Crescent Textiles" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-pine mb-1">Lahore Neighborhood / Industrial Zone</label>
+              <input id="pLocation" oninput="runLivePreviewTriage()" required type="text" placeholder="e.g., Johar Town / Sundar Industrial Estate" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-pine mb-1">Resource Category</label>
+              <select id="pCategory" onchange="handleCategoryChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest">
+                <option value="Food Surplus">A. Food Surplus (MVP Entry Wedge)</option>
+                <option value="Industrial & Textile">B. Industrial &amp; Textile Surplus</option>
+                <option value="Furniture & Office">C. Furniture &amp; Office Resources</option>
+                <option value="Construction Materials">D. Construction Materials</option>
+                <option value="Electronics & Equipment">E. Electronics &amp; Equipment</option>
+                <option value="Warehouse Packaging">F. Warehouse &amp; Packaging</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-pine mb-1">Value Recovery Pathway</label>
+              <select id="pPathway" onchange="handlePathwayChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest">
+                <option value="Donation">Donation (Zero Cost to Verified NGOs)</option>
+                <option value="Commercial Resale">Commercial Resale (Discounted B2B)</option>
+                <option value="Reuse & Redeployment">Reuse &amp; Redeployment</option>
+                <option value="Recycling & Recovery">Recycling &amp; Recovery</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-pine mb-1">Surplus Item Title &amp; Condition</label>
+            <input id="pTitle" oninput="runLivePreviewTriage()" required type="text" placeholder="e.g., 40 Boxes Fresh Chicken Pulao &amp; Naan (Sealed, Hygienic)" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-pine mb-1">Estimated Weight (kg)</label>
+              <input id="pWeight" oninput="runLivePreviewTriage()" required type="number" min="1" value="25" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-pine mb-1">Pickup Window</label>
+              <select id="pWindow" onchange="runLivePreviewTriage()" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest">
+                <option value="Critical: Within 2 Hours">Critical: Within 2 Hours</option>
+                <option value="Same Day: Within 6 Hours">Same Day: Within 6 Hours</option>
+                <option value="48 Hours Pickup Window">48 Hours Pickup Window</option>
+                <option value="Flexible This Week">Flexible This Week</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-pine mb-1">Recovery Price (PKR)</label>
+              <input id="pPrice" oninput="runLivePreviewTriage()" type="number" min="0" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-forest text-white font-semibold text-sm hover:bg-emeraldDeep transition shadow-sm">
+              Publish to Live Surplus Network
+            </button>
+            <button type="button" onclick="triggerDeepAiTriage()" class="px-4 py-3 rounded-xl bg-mintSoft text-forest border border-emerald-200 font-semibold text-sm hover:bg-emerald-100 transition">
+              Run Deep AI Triage Check
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Real Time AI Surplus Triage Panel -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="card-surface rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-white to-mintSoft/60 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
+              <h3 class="font-display font-bold text-lg text-pine">AI Surplus Triage Advisor</h3>
+            </div>
+            <span id="aiEngineBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-forest text-white">Instant Engine</span>
+          </div>
+
+          <p class="text-xs text-moss leading-relaxed">
+            Evaluates perishability, calculates meals or B2B recovery value, checks safety rules, and matches your batch with verified Lahore receivers.
+          </p>
+
+          <div id="aiTriageOutput" class="space-y-3 text-sm">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+
+        <div class="card-surface rounded-2xl p-5 space-y-2">
+          <h4 class="font-display font-bold text-sm text-pine">Why Start with Food, Scale to Everything?</h4>
+          <p class="text-xs text-moss leading-relaxed">
+            Perishable food has the shortest shelf life (hours, not weeks). Proving instant matching and PIN verified handover under urgent food constraints validates the exact infrastructure needed for textile rolls, electronics, and construction surplus.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: OS VISION, ECONOMICS & TRANSFER LEDGER -->
+    <div id="view-vision" class="hidden space-y-6">
+      <!-- 4 Stage Evolution Roadmap -->
+      <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+        <div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-mintSoft text-forest border border-emerald-200">Long Term Architecture</span>
+          <h2 class="mt-2 font-display font-bold text-xl sm:text-2xl text-pine">From Food Rescue Wedge to Operating System for Resource Utilization</h2>
+          <p class="text-sm text-moss">Unlike single category charity apps or simple classified boards, SurplusSync evolves across four operational stages.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-mintSoft border border-emerald-300 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-forest">Stage 1 • Live MVP</span>
+              <span class="px-2 py-0.5 rounded text-xs font-semibold bg-forest text-white">Active Now</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-pine">Urgent Food &amp; Surplus Marketplace</h3>
+            <p class="text-xs text-moss leading-relaxed">30 second listing for bakeries, restaurants, and factories; proximity matching; PIN verified NGO donations and discounted B2B claims.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-alabaster border border-sage space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-moss">Stage 2 • Operations</span>
+            <h3 class="font-display font-bold text-base text-pine">Surplus Management System</h3>
+            <p class="text-xs text-moss leading-relaxed">Centralized business dashboard for recurring excess inventory, verified partner networks, digital handover receipts, and ESG impact reporting.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-alabaster border border-sage space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-moss">Stage 3 • Intelligence</span>
+            <h3 class="font-display font-bold text-base text-pine">Predictive Resource AI</h3>
+            <p class="text-xs text-moss leading-relaxed">Photo classification of fabric and hardware, automated fair valuation, demand heatmaps, and multi stop pickup route optimization.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-alabaster border border-sage space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-moss">Stage 4 • Infrastructure</span>
+            <h3 class="font-display font-bold text-base text-pine">ERP Utilization Layer</h3>
+            <p class="text-xs text-moss leading-relaxed">Direct integration with warehouse, procurement, and manufacturing ERP systems so surplus is prevented or rerouted before becoming waste.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sustainable Business Model & Differentiation -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+          <h3 class="font-display font-bold text-lg text-pine">Self Sustaining Commercial Model Simulator</h3>
+          <p class="text-xs text-moss leading-relaxed">
+            SurplusSync never charges charities or beneficiaries to claim donated food. Revenue comes from a 5% commission on commercial B2B surplus sales (e.g., textile mills selling leftover fabric) and enterprise dashboards.
+          </p>
+
+          <div class="p-4 rounded-xl bg-alabaster border border-sage space-y-3">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="text-pine">Monthly B2B Commercial Surplus Volume (PKR)</span>
+              <span id="simVolumeLabel" class="font-mono text-forest font-bold">PKR 2,000,000</span>
+            </div>
+            <input id="simVolumeSlider" oninput="updateRevenueSim()" type="range" min="500000" max="10000000" step="250000" value="2000000" class="w-full accent-emerald-800" />
+            <div class="grid grid-cols-3 gap-2 pt-2 text-center">
+              <div class="p-2.5 rounded-lg bg-white border border-sage">
+                <p class="text-[11px] text-moss">5% B2B Fee</p>
+                <p id="simCommission" class="font-display font-bold text-sm text-forest">PKR 100,000</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white border border-sage">
+                <p class="text-[11px] text-moss">SaaS Dashboards</p>
+                <p id="simSaas" class="font-display font-bold text-sm text-pine">PKR 75,000</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-mintSoft border border-emerald-200">
+                <p class="text-[11px] text-forest">NGO Food Fee</p>
+                <p class="font-display font-bold text-sm text-forest">PKR 0 (Free)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 card-surface rounded-2xl p-5 sm:p-6 space-y-3">
+          <h3 class="font-display font-bold text-lg text-pine">Honest Market Positioning</h3>
+          <p class="text-xs text-moss leading-relaxed">
+            Global platforms like <strong>Rheaply</strong> and <strong>The Surpluss</strong> validate that B2B asset reuse works. SurplusSync is purpose built for emerging industrial and urban networks like Pakistan by uniting:
+          </p>
+          <ul class="space-y-2 text-xs text-pine">
+            <li class="flex items-start gap-2">
+              <span class="text-forest font-bold">✓</span>
+              <span><strong>Urgent Food Wedge + Industrial Scale:</strong> Combines rapid perishable NGO food rescue with high value textile, furniture, and construction resale in one network.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-forest font-bold">✓</span>
+              <span><strong>Four Distinct Value Pathways:</strong> Matches every resource to Donation, Commercial Resale, Reuse, or Certified Recycling rather than treating all surplus identically.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-forest font-bold">✓</span>
+              <span><strong>Zero Friction Verification:</strong> 4 digit handover PIN codes create an auditable impact ledger without expensive hardware.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Verified Transfer Audit Ledger -->
+      <div class="card-surface rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-lg text-pine">Verified Handover &amp; Impact Ledger</h3>
+            <p class="text-xs text-moss">Immutable log of completed rescues and B2B redistributions.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-mintSoft text-forest border border-emerald-200">Live Audit Trail</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-sage text-moss">
+                <th class="py-2.5 pr-4 font-semibold">Resource Batch</th>
+                <th class="py-2.5 pr-4 font-semibold">Provider</th>
+                <th class="py-2.5 pr-4 font-semibold">Verified Receiver</th>
+                <th class="py-2.5 pr-4 font-semibold">Pathway</th>
+                <th class="py-2.5 font-semibold">Verified Impact</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody" class="divide-y divide-sage/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Claim & Handover Modal -->
+  <div id="claimModal" class="hidden fixed inset-0 z-50 bg-pine/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-sage rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="font-display font-bold text-lg text-pine">Claim Surplus Batch</h3>
+        <button onclick="toggleModal('claimModal')" class="text-moss hover:text-pine text-sm font-bold">✕</button>
+      </div>
+      <div id="modalBody" class="space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Optional Google Gemini API Key Modal (Zero Keys Stored in GitHub) -->
+  <div id="aiKeyModal" class="hidden fixed inset-0 z-50 bg-pine/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-sage rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-pine">Google AI Studio (Gemini) Engine</h3>
+        <button onclick="toggleModal('aiKeyModal')" class="text-moss hover:text-pine text-sm font-bold">✕</button>
+      </div>
+      <p class="text-xs text-moss leading-relaxed">
+        SurplusSync includes a built in smart triage engine that works immediately with zero setup. Judges can optionally paste a free <strong>Google AI Studio Gemini API key</strong> below to enable live generative AI analysis. Your key stays strictly in browser <code class="font-mono text-forest">sessionStorage</code> and is never committed to GitHub.
+      </p>
+      <div>
+        <label class="block text-xs font-semibold text-pine mb-1">Optional Gemini API Key (AIza...)</label>
+        <input id="geminiKeyInput" type="password" placeholder="Paste Google AI Studio key or leave empty" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest" />
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="clearGeminiKey()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-moss hover:bg-alabaster">Use Built In Engine</button>
+        <button onclick="saveGeminiKey()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-forest text-white hover:bg-emeraldDeep">Activate Gemini AI</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-pine text-white px-4 py-3 rounded-xl shadow-lg border border-emerald-700 text-xs sm:text-sm font-medium"></div>
+
+  <!-- Footer -->
+  <footer class="border-t border-sage bg-white mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-moss">
+      <p><strong class="text-pine">SurplusSync</strong> • Built by Zara Amir for GDG on Campus COMSATS Lahore (Problem to Product 2026)</p>
+      <p>Theme 05: Sustainability &amp; Resilience • Zero Cost Open Architecture</p>
+    </div>
+  </footer>
+
+  <script>
+    const INITIAL_LISTINGS = [
+      {
+        id: 'ss-101',
+        title: 'Artisan Sourdough Loaves & Savory Bakery Boxes (45 kg)',
+        org: 'Gulberg Bakehouse',
+        location: 'MM Alam Road, Gulberg III, Lahore',
+        category: 'Food Surplus',
+        pathway: 'Donation',
+        weight: 45,
+        meals: 112,
+        price: 0,
+        estValue: 18500,
+        window: 'Critical: Within 2 Hours',
+        urgent: true,
+        status: 'available',
+        pin: '4829',
+        receiver: '',
+        aiNote: 'High urgency perishable bakery surplus. Verified safe for immediate evening community kitchen distribution.'
+      },
+      {
+        id: 'ss-102',
+        title: 'Sealed Event Catering Trays: Chicken Biryani & Naan (60 kg)',
+        org: 'Royal Palm Banquet Hall',
+        location: 'Canal Bank Road, Lahore',
+        category: 'Food Surplus',
+        pathway: 'Donation',
+        weight: 60,
+        meals: 150,
+        price: 0,
+        estValue: 32000,
+        window: 'Critical: Within 2 Hours',
+        urgent: true,
+        status: 'available',
+        pin: '7391',
+        receiver: '',
+        aiNote: 'Temperature held catering surplus. Matched with nearby shelter food distribution vans within 4 km.'
+      },
+      {
+        id: 'ss-103',
+        title: 'Near Expiry UHT Milk Cartons & Fruit Yogurt Packs (35 kg)',
+        org: 'Model Town Cash & Carry',
+        location: 'Link Road, Model Town, Lahore',
+        category: 'Food Surplus',
+        pathway: 'Commercial Resale',
+        weight: 35,
+        meals: 85,
+        price: 3500,
+        estValue: 14000,
+        window: 'Same Day: Within 6 Hours',
+        urgent: true,
+        status: 'available',
+        pin: '1954',
+        receiver: '',
+        aiNote: '75% commercial discount for hostel messes and student canteens. Zero landfill diversion.'
+      },
+      {
+        id: 'ss-104',
+        title: '100% Cotton Indigo Denim Offcut Rolls (300 kg)',
+        org: 'Ravi Textile Mills',
+        location: 'Sundar Industrial Estate, Lahore',
+        category: 'Industrial & Textile',
+        pathway: 'Commercial Resale',
+        weight: 300,
+        meals: 0,
+        price: 48000,
+        estValue: 110000,
+        window: '48 Hours Pickup Window',
+        urgent: false,
+        status: 'available',
+        pin: '6042',
+        receiver: '',
+        aiNote: 'Export order surplus rolls. Ideal raw material for small Township garment units at 56% below mill rate.'
+      },
+      {
+        id: 'ss-105',
+        title: 'Ergonomic Mesh Office Chairs & Desks (18 Units)',
+        org: 'Arfa Tech Hub Startup',
+        location: 'Ferozepur Road, Lahore',
+        category: 'Furniture & Office',
+        pathway: 'Reuse & Redeployment',
+        weight: 270,
+        meals: 0,
+        price: 22000,
+        estValue: 65000,
+        window: 'Flexible This Week',
+        urgent: false,
+        status: 'available',
+        pin: '8517',
+        receiver: '',
+        aiNote: 'Office downsizing redeployment. High fit for vocational training centers and early stage campus incubators.'
+      },
+      {
+        id: 'ss-106',
+        title: 'Unused Ceramic Floor Tiles & Steel Rebar Offcuts (420 kg)',
+        org: 'DHA Phase 6 Builders',
+        location: 'DHA Phase 6, Lahore',
+        category: 'Construction Materials',
+        pathway: 'Recycling & Recovery',
+        weight: 420,
+        meals: 0,
+        price: 19500,
+        estValue: 49000,
+        window: 'Flexible This Week',
+        urgent: false,
+        status: 'available',
+        pin: '3108',
+        receiver: '',
+        aiNote: 'Post construction surplus lot. Routed to local repair contractors and material recovery workshops.'
+      }
+    ];
+
+    const INITIAL_LEDGER = [
+      {
+        title: 'Fresh Naan & Lentil Meal Packs (50 kg)',
+        org: 'Johar Town Community Kitchen',
+        receiver: 'Alkhidmat Welfare Shelter',
+        pathway: 'Donation',
+        impact: '125 Meals • 95 kg CO2e Saved'
+      },
+      {
+        title: 'Corrugated Shipping Cartons (180 kg)',
+        org: 'Kot Lakhpat Packaging Co',
+        receiver: 'Lahore E Commerce Sellers Coop',
+        pathway: 'Commercial Resale',
+        impact: 'PKR 24,000 Recovered • 340 kg CO2e Saved'
+      }
+    ];
+
+    let listings = JSON.parse(localStorage.getItem('ss_listings_v1')) || INITIAL_LISTINGS;
+    let ledger = JSON.parse(localStorage.getItem('ss_ledger_v1')) || INITIAL_LEDGER;
+    let stats = JSON.parse(localStorage.getItem('ss_stats_v1')) || {
+      meals: 1420,
+      kg: 1130,
+      pkr: 248500,
+      co2: 2145
+    };
+    let wedgeMode = 'all';
+
+    function saveState() {
+      localStorage.setItem('ss_listings_v1', JSON.stringify(listings));
+      localStorage.setItem('ss_ledger_v1', JSON.stringify(ledger));
+      localStorage.setItem('ss_stats_v1', JSON.stringify(stats));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3600);
+    }
+
+    function toggleModal(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function toggleCrisisDrawer() {
+      document.getElementById('crisisDrawer').classList.toggle('hidden');
+    }
+
+    function switchView(viewName) {
+      ['discover', 'provider', 'vision'].forEach(v => {
+        document.getElementById('view-' + v).classList.add('hidden');
+        const btn = document.getElementById('nav-' + v);
+        btn.classList.remove('tab-active');
+        btn.classList.add('tab-inactive');
+      });
+      document.getElementById('view-' + viewName).classList.remove('hidden');
+      const activeBtn = document.getElementById('nav-' + viewName);
+      activeBtn.classList.remove('tab-inactive');
+      activeBtn.classList.add('tab-active');
+
+      if (viewName === 'provider') runLivePreviewTriage();
+      if (viewName === 'vision') renderLedger();
+    }
+
+    function setWedgeMode(mode) {
+      wedgeMode = mode;
+      const allBtn = document.getElementById('modeAllBtn');
+      const foodBtn = document.getElementById('modeFoodBtn');
+      if (mode === 'all') {
+        allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest text-white transition';
+        foodBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-moss hover:text-pine transition';
+        document.getElementById('categoryFilter').value = 'all';
+      } else {
+        foodBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest text-white transition';
+        allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-moss hover:text-pine transition';
+        document.getElementById('categoryFilter').value = 'Food Surplus';
+      }
+      renderListings();
+    }
+
+    function updateStatsUI() {
+      document.getElementById('statMeals').textContent = stats.meals.toLocaleString();
+      document.getElementById('statKg').textContent = stats.kg.toLocaleString() + ' kg';
+      document.getElementById('statPkr').textContent = 'PKR ' + (stats.pkr / 1000).toFixed(1) + 'k';
+      document.getElementById('statCo2').textContent = stats.co2.toLocaleString() + ' kg';
+      const availableCount = listings.filter(item => item.status === 'available').length;
+      document.getElementById('availableBadge').textContent = availableCount;
+    }
+
+    function getPathwayBadgeStyle(pathway) {
+      if (pathway === 'Donation') return 'bg-mintSoft text-forest border-emerald-200';
+      if (pathway === 'Commercial Resale') return 'bg-sky-50 text-sky-900 border-sky-200';
+      if (pathway === 'Reuse & Redeployment') return 'bg-purple-50 text-purple-900 border-purple-200';
+      return 'bg-stone-100 text-stone-800 border-stone-200';
+    }
+
+    function renderListings() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const cat = document.getElementById('categoryFilter').value;
+      const path = document.getElementById('pathwayFilter').value;
+      const stat = document.getElementById('statusFilter').value;
+
+      const filtered = listings.filter(item => {
+        if (wedgeMode === 'food' && item.category !== 'Food Surplus') return false;
+        if (cat !== 'all' && item.category !== cat) return false;
+        if (path !== 'all' && item.pathway !== path) return false;
+        if (stat !== 'all' && item.status !== stat) return false;
+        if (query) {
+          const hay = (item.title + ' ' + item.org + ' ' + item.location + ' ' + item.category).toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('listingsGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="col-span-full card-surface rounded-2xl p-8 text-center text-moss text-sm">No surplus listings match your current filters. Try clearing filters or posting a new resource batch!</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isUrgent = item.urgent && item.status === 'available';
+        const priceLabel = item.price === 0 ? 'FREE (NGO / Welfare Donation)' : 'PKR ' + item.price.toLocaleString();
+        let actionHtml = '';
+
+        if (item.status === 'available') {
+          actionHtml = `
+            <button onclick="openClaimModal('${item.id}')" class="w-full py-2.5 px-4 rounded-xl bg-forest text-white text-xs sm:text-sm font-semibold hover:bg-emeraldDeep transition">
+              Claim &amp; Reserve Batch
+            </button>
+          `;
+        } else if (item.status === 'reserved') {
+          actionHtml = `
+            <div class="space-y-2">
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between text-xs">
+                <span class="text-amber-900 font-medium">Reserved by <strong>${item.receiver}</strong></span>
+                <span class="font-mono font-bold text-amber-900 bg-white px-2 py-0.5 rounded border border-amber-300">PIN: ${item.pin}</span>
+              </div>
+              <button onclick="openVerifyModal('${item.id}')" class="w-full py-2.5 px-4 rounded-xl bg-amber-600 text-white text-xs sm:text-sm font-semibold hover:bg-amber-700 transition">
+                Verify 4 Digit Handover PIN
+              </button>
+            </div>
+          `;
+        } else {
+          actionHtml = `
+            <div class="p-2.5 rounded-xl bg-mintSoft border border-emerald-200 text-center text-xs font-semibold text-forest">
+              ✓ Verified Rescued by ${item.receiver}
+            </div>
+          `;
+        }
+
+        return `
+          <article class="card-surface rounded-2xl p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border ${getPathwayBadgeStyle(item.pathway)}">
+                  ${item.pathway}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${isUrgent ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-alabaster text-moss border border-sage'}">
+                  ${item.window}
+                </span>
+              </div>
+
+              <div>
+                <p class="text-xs font-semibold text-forest uppercase tracking-wide">${item.category}</p>
+                <h3 class="mt-0.5 font-display font-bold text-base sm:text-lg text-pine leading-snug">${item.title}</h3>
+              </div>
+
+              <div class="text-xs text-moss space-y-1">
+                <p><strong class="text-pine">Provider:</strong> ${item.org}</p>
+                <p><strong class="text-pine">Location:</strong> ${item.location}</p>
+                <p><strong class="text-pine">Terms:</strong> <span class="font-semibold text-forest">${priceLabel}</span> • ${item.weight} kg</p>
+              </div>
+
+              <div class="p-3 rounded-xl bg-alabaster border border-sage/80 text-xs text-moss leading-relaxed">
+                <span class="font-semibold text-forest">AI Triage Note:</span> ${item.aiNote}
+              </div>
+            </div>
+
+            <div class="pt-1">
+              ${actionHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openClaimModal(id) {
+      const item = listings.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('modalTitle').textContent = 'Reserve & Coordinate Handover';
+      document.getElementById('modalBody').innerHTML = `
+        <div class="p-3.5 rounded-xl bg-alabaster border border-sage space-y-1 text-xs">
+          <p class="font-bold text-pine text-sm">${item.title}</p>
+          <p class="text-moss">Provider: ${item.org} (${item.location})</p>
+          <p class="text-forest font-semibold">Pathway: ${item.pathway} • ${item.weight} kg</p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-pine mb-1">Select or Enter Verified Receiver Organization</label>
+          <input id="receiverNameInput" type="text" value="Alkhidmat Community Kitchen Lahore" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster text-sm focus:outline-none focus:border-forest" />
+        </div>
+        <p class="text-xs text-moss">Confirming generates a 4 digit handover PIN to verify physical pickup and update the live sustainability ledger.</p>
+        <button onclick="confirmClaim('${item.id}')" class="w-full py-2.5 rounded-xl bg-forest text-white font-semibold text-sm hover:bg-emeraldDeep transition">
+          Confirm Reservation &amp; Generate PIN
+        </button>
+      `;
+      toggleModal('claimModal');
+    }
+
+    function confirmClaim(id) {
+      const receiver = document.getElementById('receiverNameInput').value.trim() || 'Verified Community Partner';
+      const item = listings.find(x => x.id === id);
+      if (!item) return;
+      item.status = 'reserved';
+      item.receiver = receiver;
+      saveState();
+      toggleModal('claimModal');
+      renderListings();
+      updateStatsUI();
+      showToast('Batch reserved for ' + receiver + '! Handover PIN: ' + item.pin);
+    }
+
+    function openVerifyModal(id) {
+      const item = listings.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('modalTitle').textContent = 'Verify Physical Handover PIN';
+      document.getElementById('modalBody').innerHTML = `
+        <p class="text-xs text-moss leading-relaxed">
+          Enter the 4 digit pickup confirmation PIN shared between <strong>${item.org}</strong> and <strong>${item.receiver}</strong> to finalize transfer.
+        </p>
+        <div class="p-3 rounded-xl bg-mintSoft border border-emerald-200 text-xs text-forest flex items-center justify-between">
+          <span>Demo Verification Code:</span>
+          <span class="font-mono font-bold text-base">${item.pin}</span>
+        </div>
+        <div>
+          <input id="pinVerifyInput" type="text" maxlength="4" value="${item.pin}" class="w-full px-3.5 py-2.5 rounded-xl border border-sage bg-alabaster font-mono text-center text-lg font-bold tracking-widest focus:outline-none focus:border-forest" />
+        </div>
+        <button onclick="confirmHandover('${item.id}')" class="w-full py-2.5 rounded-xl bg-forest text-white font-semibold text-sm hover:bg-emeraldDeep transition">
+          Complete Verified Handover
+        </button>
+      `;
+      toggleModal('claimModal');
+    }
+
+    function confirmHandover(id) {
+      const item = listings.find(x => x.id === id);
+      if (!item) return;
+      const entered = document.getElementById('pinVerifyInput').value.trim();
+      if (entered !== item.pin) {
+        showToast('Invalid PIN. Please check the 4 digit code on the reservation card.');
+        return;
+      }
+
+      item.status = 'completed';
+      const mealsAdded = item.category === 'Food Surplus' ? Math.round(item.weight * 2.5) : 0;
+      const co2Added = Math.round(item.weight * 1.9);
+      const valueAdded = item.estValue || (item.price > 0 ? item.price * 2 : item.weight * 350);
+
+      stats.meals += mealsAdded;
+      stats.kg += item.weight;
+      stats.pkr += valueAdded;
+      stats.co2 += co2Added;
+
+      ledger.unshift({
+        title: item.title,
+        org: item.org,
+        receiver: item.receiver,
+        pathway: item.pathway,
+        impact: (mealsAdded > 0 ? mealsAdded + ' Meals • ' : 'PKR ' + valueAdded.toLocaleString() + ' Value • ') + co2Added + ' kg CO2e Saved'
+      });
+
+      saveState();
+      toggleModal('claimModal');
+      renderListings();
+      updateStatsUI();
+      showToast('Handover verified! Impact ledger and sustainability counters updated.');
+    }
+
+    function handleCategoryChange() {
+      const cat = document.getElementById('pCategory').value;
+      if (cat === 'Food Surplus') {
+        document.getElementById('pPathway').value = 'Donation';
+        document.getElementById('pPrice').value = 0;
+        document.getElementById('pWindow').value = 'Critical: Within 2 Hours';
+      } else {
+        document.getElementById('pPathway').value = 'Commercial Resale';
+        document.getElementById('pPrice').value = 15000;
+        document.getElementById('pWindow').value = '48 Hours Pickup Window';
+      }
+      runLivePreviewTriage();
+    }
+
+    function handlePathwayChange() {
+      const pathway = document.getElementById('pPathway').value;
+      if (pathway === 'Donation') {
+        document.getElementById('pPrice').value = 0;
+      }
+      runLivePreviewTriage();
+    }
+
+    function buildDeterministicTriage() {
+      const cat = document.getElementById('pCategory').value;
+      const weight = Number(document.getElementById('pWeight').value) || 25;
+      const pathway = document.getElementById('pPathway').value;
+      const windowVal = document.getElementById('pWindow').value;
+      const meals = cat === 'Food Surplus' ? Math.round(weight * 2.5) : 0;
+      const co2 = Math.round(weight * 1.9);
+
+      let receiverMatch = 'Verified Lahore NGOs & Community Kitchens';
+      let safetyNote = 'Verify temperature & seal integrity at handover; prioritize pickup within 2 hours.';
+      if (cat === 'Industrial & Textile') {
+        receiverMatch = 'Small Garment Manufacturers & Stitching Workshops';
+        safetyNote = 'Classify fabric grade and roll weight; recommend 45% to 60% B2B resale discount.';
+      } else if (cat === 'Furniture & Office') {
+        receiverMatch = 'Vocational Schools, Startups & Student Labs';
+        safetyNote = 'Inspect structural joints and catalog unit count for single van redeployment.';
+      } else if (cat === 'Construction Materials') {
+        receiverMatch = 'Local Contractors & Community Repair Workshops';
+        safetyNote = 'Batch undamaged tiles and steel offcuts by dimension for rapid site pickup.';
+      } else if (cat === 'Electronics & Equipment') {
+        receiverMatch = 'Refurbishment Centers & Educational Computer Labs';
+        safetyNote = 'Wipe storage media prior to transfer and tag power adapter specs.';
+      } else if (cat === 'Warehouse Packaging') {
+        receiverMatch = 'Local E Commerce Merchants & Wholesale Distributors';
+        safetyNote = 'Flatten reusable cartons and bundle pallets for high density transport.';
+      }
+
+      return {
+        urgency: windowVal.includes('Critical') ? 'HIGH PRIORITY (IMMEDIATE DISPATCH)' : 'STANDARD SCHEDULED RECOVERY',
+        impactSummary: meals > 0 ? `${meals} Nutritious Meals • ${co2} kg CO2e Prevented` : `${weight} kg Material Diverted • ${co2} kg CO2e Prevented`,
+        receiverMatch,
+        safetyNote
+      };
+    }
+
+    function runLivePreviewTriage() {
+      const triage = buildDeterministicTriage();
+      document.getElementById('aiTriageOutput').innerHTML = `
+        <div class="p-3 rounded-xl bg-white border border-sage space-y-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Dispatch Priority</p>
+          <p class="font-semibold text-pine text-xs sm:text-sm">${triage.urgency}</p>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-sage space-y-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-forest">Projected Sustainability Impact</p>
+          <p class="font-semibold text-pine text-xs sm:text-sm">${triage.impactSummary}</p>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-sage space-y-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-forest">Recommended Receiver Network</p>
+          <p class="text-pine text-xs">${triage.receiverMatch}</p>
+        </div>
+        <div class="p-3 rounded-xl bg-white border border-sage space-y-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-moss">Protocol &amp; Handling Guidance</p>
+          <p class="text-moss text-xs leading-relaxed">${triage.safetyNote}</p>
+        </div>
+      `;
+    }
+
+    async function triggerDeepAiTriage() {
+      const apiKey = sessionStorage.getItem('ss_gemini_key');
+      if (!apiKey) {
+        runLivePreviewTriage();
+        showToast('Instant Triage refreshed! Add a Gemini API key in the top bar for generative AI analysis.');
+        return;
+      }
+
+      const title = document.getElementById('pTitle').value || 'Surplus resource batch';
+      const cat = document.getElementById('pCategory').value;
+      const weight = document.getElementById('pWeight').value;
+      const location = document.getElementById('pLocation').value || 'Lahore';
+
+      document.getElementById('aiEngineBadge').textContent = 'Gemini Analyzing...';
+      try {
+        const prompt = `You are SurplusSync AI Triage Advisor in Lahore, Pakistan. Analyze this surplus listing in 3 concise sentences without hyphens: Category: ${cat}, Item: ${title}, Weight: ${weight} kg, Location: ${location}. Give safety handling advice, best local receiver type, and environmental benefit.`;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (aiText) {
+          document.getElementById('aiEngineBadge').textContent = 'Gemini AI Live';
+          document.getElementById('aiTriageOutput').innerHTML = `
+            <div class="p-3.5 rounded-xl bg-white border border-emerald-300 space-y-1.5">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-forest">Google Gemini Live Assessment</p>
+              <p class="text-xs text-pine leading-relaxed">${aiText}</p>
+            </div>
+          `;
+          showToast('Google Gemini AI triage complete!');
+        } else {
+          throw new Error('Empty response');
+        }
+      } catch (e) {
+        document.getElementById('aiEngineBadge').textContent = 'Instant Engine';
+        runLivePreviewTriage();
+        showToast('Switched to built in triage engine.');
+      }
+    }
+
+    function handleCreateListing(e) {
+      e.preventDefault();
+      const org = document.getElementById('pOrg').value.trim();
+      const location = document.getElementById('pLocation').value.trim();
+      const category = document.getElementById('pCategory').value;
+      const pathway = document.getElementById('pPathway').value;
+      const title = document.getElementById('pTitle').value.trim();
+      const weight = Number(document.getElementById('pWeight').value) || 20;
+      const windowVal = document.getElementById('pWindow').value;
+      const price = Number(document.getElementById('pPrice').value) || 0;
+      const triage = buildDeterministicTriage();
+      const randomPin = String(Math.floor(1000 + Math.random() * 9000));
+
+      const newBatch = {
+        id: 'ss-' + Date.now(),
+        title: `${title} (${weight} kg)`,
+        org,
+        location,
+        category,
+        pathway,
+        weight,
+        meals: category === 'Food Surplus' ? Math.round(weight * 2.5) : 0,
+        price,
+        estValue: price > 0 ? price * 2 : weight * 400,
+        window: windowVal,
+        urgent: windowVal.includes('Critical') || windowVal.includes('Same Day'),
+        status: 'available',
+        pin: randomPin,
+        receiver: '',
+        aiNote: triage.safetyNote
+      };
+
+      listings.unshift(newBatch);
+      saveState();
+      document.getElementById('surplusForm').reset();
+      switchView('discover');
+      renderListings();
+      updateStatsUI();
+      showToast('Published! ' + title + ' is now live for matching receivers.');
+    }
+
+    function renderLedger() {
+      const tbody = document.getElementById('ledgerBody');
+      tbody.innerHTML = ledger.map(row => `
+        <tr>
+          <td class="py-3 pr-4 font-semibold text-pine">${row.title}</td>
+          <td class="py-3 pr-4 text-moss">${row.org}</td>
+          <td class="py-3 pr-4 text-pine font-medium">${row.receiver}</td>
+          <td class="py-3 pr-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold border ${getPathwayBadgeStyle(row.pathway)}">${row.pathway}</span></td>
+          <td class="py-3 font-semibold text-forest">${row.impact}</td>
+        </tr>
+      `).join('');
+    }
+
+    function updateRevenueSim() {
+      const vol = Number(document.getElementById('simVolumeSlider').value);
+      const comm = Math.round(vol * 0.05);
+      const saas = Math.round(vol * 0.0375);
+      document.getElementById('simVolumeLabel').textContent = 'PKR ' + vol.toLocaleString();
+      document.getElementById('simCommission').textContent = 'PKR ' + comm.toLocaleString();
+      document.getElementById('simSaas').textContent = 'PKR ' + saas.toLocaleString();
+    }
+
+    function saveGeminiKey() {
+      const val = document.getElementById('geminiKeyInput').value.trim();
+      if (val) {
+        sessionStorage.setItem('ss_gemini_key', val);
+        document.getElementById('aiModeLabel').textContent = 'Gemini AI Ready';
+        document.getElementById('aiEngineBadge').textContent = 'Gemini AI Ready';
+        showToast('Google Gemini API key saved for this browser session.');
+      }
+      toggleModal('aiKeyModal');
+    }
+
+    function clearGeminiKey() {
+      sessionStorage.removeItem('ss_gemini_key');
+      document.getElementById('geminiKeyInput').value = '';
+      document.getElementById('aiModeLabel').textContent = 'Smart Triage Active';
+      document.getElementById('aiEngineBadge').textContent = 'Instant Engine';
+      toggleModal('aiKeyModal');
+      showToast('Using built in instant triage engine.');
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem('ss_listings_v1');
+      localStorage.removeItem('ss_ledger_v1');
+      localStorage.removeItem('ss_stats_v1');
+      listings = JSON.parse(JSON.stringify(INITIAL_LISTINGS));
+      ledger = JSON.parse(JSON.stringify(INITIAL_LEDGER));
+      stats = { meals: 1420, kg: 1130, pkr: 248500, co2: 2145 };
+      saveState();
+      renderListings();
+      renderLedger();
+      updateStatsUI();
+      showToast('Demo ecosystem reset to initial Lahore pilot state.');
+    }
+
+    // Initialize App
+    updateStatsUI();
+    renderListings();
+    renderLedger();
+    runLivePreviewTriage();
+  </script>
+</body>
+</html>
