@@ -1,0 +1,32 @@
+body {
+  background-color: #FAF9F6;
+  color: #14261C;
+}
+
+.card-surface {
+  background: #FFFFFF;
+  border: 1px solid #DCE7DF;
+  transition: all 0.2s ease;
+}
+
+.card-surface:hover {
+  border-color: #9BB8A5;
+  box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.07);
+}
+
+.tab-active {
+  background-color: #064E3B;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(6, 78, 59, 0.2);
+}
+
+.tab-inactive {
+  background-color: #FFFFFF;
+  color: #475B50;
+  border: 1px solid #DCE7DF;
+}
+
+.tab-inactive:hover {
+  background-color: #ECFDF5;
+  color: #064E3B;
+}
